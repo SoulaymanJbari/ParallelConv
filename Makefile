@@ -1,5 +1,5 @@
 CXX = g++
-CXXFLAGS = -Iinc -fopenmp
+CXXFLAGS = -Iinc -fopenmp -mavx
 LDFLAGS = -fopenmp
 
 SRC = src/main.cpp \

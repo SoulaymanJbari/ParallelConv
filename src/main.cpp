@@ -6,6 +6,7 @@
 #include "Masks.h"
 #include "Conv.h"
 #include <iostream>
+#include <unordered_set>
 #include <chrono>
 #include <filesystem>
 using namespace std;
