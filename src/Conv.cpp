@@ -69,11 +69,11 @@ vector<vector<float>> Conv::convOpenMPAVX(vector<vector<float>> base_img, vector
     int res_height = base_img.size() - mask.size() + 1;
     int res_width = base_img[0].size() - mask[0].size() + 1;
     vector<vector<float>> res_img(res_height,vector<float>(res_width));
+    __m256 mask_reg = _mm256_set_ps(mask[2][1],mask[2][0],mask[1][2],mask[1][1],mask[1][0],mask[0][2],mask[0][1],mask[0][0]);
     #pragma omp parallel for
     for (int i=1;i<base_img.size()-1;i++){
         for (int j=1;j<base_img[0].size()-1;j++){
             float sum=mask[2][2] * base_img[i+1][j+1];
-            __m256 mask_reg = _mm256_set_ps(mask[2][1],mask[2][0],mask[1][2],mask[1][1],mask[1][0],mask[0][2],mask[0][1],mask[0][0]);
             __m256 img_reg = _mm256_set_ps(base_img[i+1][j],base_img[i+1][j-1],base_img[i][j+1],base_img[i][j],base_img[i][j-1],
             base_img[i-1][j+1],base_img[i-1][j],base_img[i-1][j-1]);
             __m256 res = _mm256_mul_ps(img_reg,mask_reg);
