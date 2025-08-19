@@ -1,10 +1,11 @@
 CXX = g++
-CXXFLAGS = -Iinc
+CXXFLAGS = -Iinc -fopenmp
+LDFLAGS = -fopenmp
 
 SRC = src/main.cpp \
       src/Masks.cpp \
       src/Adapt.cpp \
-	  src/ConvSeq.cpp \
+	  src/Conv.cpp \
 	  
 OBJ = $(SRC:.cpp=.o)
 TARGET = ParallelConv
@@ -12,7 +13,7 @@ TARGET = ParallelConv
 all: $(TARGET)
 
 $(TARGET): $(OBJ)
-	$(CXX) $(OBJ) -o $(TARGET)
+	$(CXX) $(OBJ) $(LDFLAGS) -o $(TARGET)
 
 %.o: %.cpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@

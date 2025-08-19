@@ -4,10 +4,9 @@
 #include "stb_image_write.h"
 #include "Adapt.h"
 #include "Masks.h"
-#include "ConvSeq.h"
+#include "Conv.h"
 #include <iostream>
-#include <vector>
-#include <unordered_set>
+#include <chrono>
 #include <filesystem>
 using namespace std;
 
@@ -25,7 +24,7 @@ unordered_set<pair<int,int>, pair_hash> convDirection = {
 
 
 int main(int argc, char* argv[]){
-    if (argc != 3){
+    if (argc != 4){
         cout <<"Nombre de paramètre inexact" << endl;
         return -1;
     }
@@ -35,6 +34,10 @@ int main(int argc, char* argv[]){
     }
     if (!Masks::masks.count(argv[2])){
         cout << "Image introuvable" << endl;
+        return -1;
+    }
+    if (!Conv::convList.count(argv[3])){
+        cout << "Fonction de convolution introuvable" << endl;
         return -1;
     }
     const char* filename = argv[1];
@@ -50,7 +53,11 @@ int main(int argc, char* argv[]){
 
     vector<vector<float>> base_img = Adapt::contiguous_to_matrix(width,height,img);
     stbi_image_free(img);
-    vector<vector<float>> res_img = ConvSeq::conv(base_img,mask);
+    auto start = chrono::high_resolution_clock::now();
+    vector<vector<float>> res_img = Conv::convList[argv[3]](base_img,mask);
+    auto end = chrono::high_resolution_clock::now();
+    chrono::duration<double> elapsed = end - start;
+    cout << "Temps écoulé : "<< elapsed.count() << " secondes"<<endl; 
     vector<unsigned char> output_image = Adapt::matrix_to_contiguous(res_img);
     stbi_write_png("./img/imgResult.png",res_img[0].size(),res_img.size(),1,output_image.data(),res_img[0].size());
     return 0;
