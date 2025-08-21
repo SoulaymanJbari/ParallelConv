@@ -2,7 +2,7 @@ CXX = g++
 NVCC = nvcc
 
 CXXFLAGS = -Iinc -fopenmp -mavx
-LDFLAGS = -fopenmp -lcudart
+LDFLAGS = -fopenmp -L/usr/local/cuda/lib64 -lcudart
 
 SRC_CPP = src/main.cpp \
       src/Masks.cpp \
@@ -27,7 +27,7 @@ $(TARGET): $(OBJ)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 %.o: %.cu
-	$(NVCC) -c $< -o $@
+	$(NVCC) -c $< -o $@ -Wno-deprecated-gpu-targets
 
 
 clean:

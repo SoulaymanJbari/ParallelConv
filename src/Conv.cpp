@@ -106,4 +106,4 @@ vector<vector<float>> Conv::convOpenMPAVX(vector<vector<float>> base_img, vector
 }
 
 unordered_map<string,vector<vector<float>>(*)(vector<vector<float>>,vector<vector<float>>)> Conv::convList = {{"ConvSeq",Conv::convSeq},
-{"ConvOpenMP",Conv::convOpenMP},{"ConvAVX",Conv::convAVX},{"ConvOpenMPAVX",Conv::convOpenMPAVX},{"ConvCuda1",nullptr}};
+{"ConvOpenMP",Conv::convOpenMP},{"ConvAVX",Conv::convAVX},{"ConvOpenMPAVX",Conv::convOpenMPAVX},{"ConvCuda1",nullptr},{"ConvCuda2",nullptr}};

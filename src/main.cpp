@@ -8,10 +8,10 @@
 #include <iostream>
 #include <unordered_set>
 #include <filesystem>
-#include <cuda_runtime.h>
 using namespace std;
 
 extern "C" void convCudaWrapper1(unsigned char* img, vector<float> mask, unsigned char* res, int height, int width);
+extern "C" void convCudaWrapper2(unsigned char* img, vector<float> mask, unsigned char* res, int height, int width);
 
 int main(int argc, char* argv[]){
     if (argc != 4){
@@ -42,7 +42,11 @@ int main(int argc, char* argv[]){
     if (Conv::convList[argv[3]] == nullptr){
         unsigned char* res = (unsigned char *)malloc((height-2) * (width-2) * sizeof(unsigned char));
         vector<float> mask = Masks::masks_Cuda[argv[2]];
-        convCudaWrapper1(img,mask,res,height,width);
+        if (string(argv[3]) == "ConvCuda1"){
+            convCudaWrapper1(img,mask,res,height,width);
+        } else if (string(argv[3]) == "ConvCuda2"){
+            convCudaWrapper2(img,mask,res,height,width);
+        }
         stbi_write_jpg("./img/imgResult.jpg",(width-2),(height-2),1,res,1);
         return 0;
     }
@@ -52,6 +56,6 @@ int main(int argc, char* argv[]){
     stbi_image_free(img);
     vector<vector<float>> res_img = Conv::convList[argv[3]](base_img,mask);
     vector<unsigned char> output_image = Adapt::matrix_to_contiguous(res_img);
-    stbi_write_jpg("./img/imgResult.png",width-2,height-2,1,output_image.data(),1);
+    stbi_write_jpg("./img/imgResult.jpg",width-2,height-2,1,output_image.data(),100);
     return 0;
 }
