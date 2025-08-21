@@ -1,6 +1,8 @@
 #include "Conv.h"
 #include <omp.h>
+#include <iostream>
 #include <immintrin.h>
+#include <chrono>
 using namespace std;
 
 vector<pair<int,int>> Conv::convDirection = {
@@ -11,6 +13,7 @@ vector<pair<int,int>> Conv::convDirection = {
 
 
 vector<vector<float>> Conv::convSeq(vector<vector<float>> base_img, vector<vector<float>> mask){
+    auto start = chrono::high_resolution_clock::now();
     int res_height = base_img.size() - mask.size() + 1;
     int res_width = base_img[0].size() - mask[0].size() + 1;
     vector<vector<float>> res_img(res_height,vector<float>(res_width));
@@ -23,11 +26,15 @@ vector<vector<float>> Conv::convSeq(vector<vector<float>> base_img, vector<vecto
             res_img[i-1][j-1] = sum;
         }
     }
+    auto end = chrono::high_resolution_clock::now();
+    chrono::duration<double> elapsed = end - start;
+    cout << "Temps écoulé : "<< elapsed.count() << " secondes"<<endl; 
     return res_img; 
 }
 
 
 vector<vector<float>> Conv::convOpenMP(vector<vector<float>> base_img, vector<vector<float>> mask){
+    auto start = chrono::high_resolution_clock::now();
     int res_height = base_img.size() - mask.size() + 1;
     int res_width = base_img[0].size() - mask[0].size() + 1;
     vector<vector<float>> res_img(res_height,vector<float>(res_width));
@@ -41,10 +48,14 @@ vector<vector<float>> Conv::convOpenMP(vector<vector<float>> base_img, vector<ve
             res_img[i-1][j-1] = sum;
         }
     }
+    auto end = chrono::high_resolution_clock::now();
+    chrono::duration<double> elapsed = end - start;
+    cout << "Temps écoulé : "<< elapsed.count() << " secondes"<<endl; 
     return res_img; 
 }
 
 vector<vector<float>> Conv::convAVX(vector<vector<float>> base_img, vector<vector<float>> mask){
+    auto start = chrono::high_resolution_clock::now();
     int res_height = base_img.size() - mask.size() + 1;
     int res_width = base_img[0].size() - mask[0].size() + 1;
     vector<vector<float>> res_img(res_height,vector<float>(res_width));
@@ -62,10 +73,14 @@ vector<vector<float>> Conv::convAVX(vector<vector<float>> base_img, vector<vecto
             res_img[i-1][j-1] = sum;
         }
     }
+    auto end = chrono::high_resolution_clock::now();
+    chrono::duration<double> elapsed = end - start;
+    cout << "Temps écoulé : "<< elapsed.count() << " secondes"<<endl; 
     return res_img; 
 }
 
 vector<vector<float>> Conv::convOpenMPAVX(vector<vector<float>> base_img, vector<vector<float>> mask){
+    auto start = chrono::high_resolution_clock::now();
     int res_height = base_img.size() - mask.size() + 1;
     int res_width = base_img[0].size() - mask[0].size() + 1;
     vector<vector<float>> res_img(res_height,vector<float>(res_width));
@@ -84,7 +99,11 @@ vector<vector<float>> Conv::convOpenMPAVX(vector<vector<float>> base_img, vector
             res_img[i-1][j-1] = sum;
         }
     }
+    auto end = chrono::high_resolution_clock::now();
+    chrono::duration<double> elapsed = end - start;
+    cout << "Temps écoulé : "<< elapsed.count() << " secondes"<<endl; 
     return res_img; 
 }
 
-unordered_map<string,vector<vector<float>>(*)(vector<vector<float>>,vector<vector<float>>)> Conv::convList = {{"ConvSeq",Conv::convSeq},{"ConvOpenMP",Conv::convOpenMP},{"ConvAVX",Conv::convAVX},{"ConvOpenMPAVX",Conv::convOpenMPAVX}};
+unordered_map<string,vector<vector<float>>(*)(vector<vector<float>>,vector<vector<float>>)> Conv::convList = {{"ConvSeq",Conv::convSeq},
+{"ConvOpenMP",Conv::convOpenMP},{"ConvAVX",Conv::convAVX},{"ConvOpenMPAVX",Conv::convOpenMPAVX},{"ConvCuda1",nullptr}};

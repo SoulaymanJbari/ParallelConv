@@ -8,6 +8,7 @@
 class Masks {
 public:
     static std::unordered_map<std::string,std::vector<std::vector<float>>> masks;
+    static std::unordered_map<std::string,std::vector<float>> masks_Cuda;
 
 };
 #endif

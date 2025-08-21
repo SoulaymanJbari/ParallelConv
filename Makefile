@@ -1,13 +1,21 @@
 CXX = g++
-CXXFLAGS = -Iinc -fopenmp -mavx
-LDFLAGS = -fopenmp
+NVCC = nvcc
 
-SRC = src/main.cpp \
+CXXFLAGS = -Iinc -fopenmp -mavx
+LDFLAGS = -fopenmp -lcudart
+
+SRC_CPP = src/main.cpp \
       src/Masks.cpp \
       src/Adapt.cpp \
 	  src/Conv.cpp \
+
+SRC_CU = src/convCuda.cu
 	  
-OBJ = $(SRC:.cpp=.o)
+OBJ_CPP = $(SRC_CPP:.cpp=.o)
+OBJ_CU = $(SRC_CU:.cu=.o)
+
+OBJ = $(OBJ_CPP) $(OBJ_CU)
+
 TARGET = ParallelConv
 
 all: $(TARGET)
@@ -17,6 +25,10 @@ $(TARGET): $(OBJ)
 
 %.o: %.cpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+%.o: %.cu
+	$(NVCC) -c $< -o $@
+
 
 clean:
 	rm -f $(OBJ) $(TARGET)
