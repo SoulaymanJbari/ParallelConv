@@ -13,6 +13,8 @@ using namespace std;
 extern "C" void convCudaWrapper1(unsigned char* img, vector<float> mask, unsigned char* res, int height, int width);
 extern "C" void convCudaWrapper2(unsigned char* img, vector<float> mask, unsigned char* res, int height, int width);
 extern "C" void convCudaWrapper3(unsigned char* img, vector<float> mask, unsigned char* res, int height, int width);
+extern "C" void convCudaWrapper4(unsigned char* img, vector<float> mask, unsigned char* res, int height, int width);
+extern "C" void convCudaWrapper5(unsigned char* img, vector<float> mask, unsigned char* res, int height, int width);
 
 int main(int argc, char* argv[]){
     if (argc != 4){
@@ -49,6 +51,10 @@ int main(int argc, char* argv[]){
             convCudaWrapper2(img,mask,res,height,width);
         } else if (string(argv[3]) == "ConvCuda3"){
             convCudaWrapper3(img,mask,res,height,width);
+        } else if (string(argv[3]) == "ConvCuda4"){
+            convCudaWrapper4(img,mask,res,height,width);
+        } else if (string(argv[3]) == "ConvCuda5"){
+            convCudaWrapper5(img,mask,res,height,width);
         }
         stbi_write_jpg("./img/imgResult.jpg",(width-2),(height-2),1,res,1);
         return 0;
