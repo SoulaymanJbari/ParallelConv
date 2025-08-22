@@ -1,5 +1,5 @@
 CXX = g++
-NVCC = nvcc
+NVCC = nvcc -O0
 
 CXXFLAGS = -Iinc -fopenmp -mavx
 LDFLAGS = -fopenmp -L/usr/local/cuda/lib64 -lcudart
@@ -27,7 +27,7 @@ $(TARGET): $(OBJ)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 %.o: %.cu
-	$(NVCC) -c $< -o $@ -Wno-deprecated-gpu-targets
+	$(NVCC) -arch=sm_86 -c $< -o $@
 
 
 clean:

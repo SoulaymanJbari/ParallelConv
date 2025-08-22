@@ -12,6 +12,7 @@ using namespace std;
 
 extern "C" void convCudaWrapper1(unsigned char* img, vector<float> mask, unsigned char* res, int height, int width);
 extern "C" void convCudaWrapper2(unsigned char* img, vector<float> mask, unsigned char* res, int height, int width);
+extern "C" void convCudaWrapper3(unsigned char* img, vector<float> mask, unsigned char* res, int height, int width);
 
 int main(int argc, char* argv[]){
     if (argc != 4){
@@ -46,6 +47,8 @@ int main(int argc, char* argv[]){
             convCudaWrapper1(img,mask,res,height,width);
         } else if (string(argv[3]) == "ConvCuda2"){
             convCudaWrapper2(img,mask,res,height,width);
+        } else if (string(argv[3]) == "ConvCuda3"){
+            convCudaWrapper3(img,mask,res,height,width);
         }
         stbi_write_jpg("./img/imgResult.jpg",(width-2),(height-2),1,res,1);
         return 0;
@@ -56,6 +59,6 @@ int main(int argc, char* argv[]){
     stbi_image_free(img);
     vector<vector<float>> res_img = Conv::convList[argv[3]](base_img,mask);
     vector<unsigned char> output_image = Adapt::matrix_to_contiguous(res_img);
-    stbi_write_jpg("./img/imgResult.jpg",width-2,height-2,1,output_image.data(),100);
+    stbi_write_jpg("./img/imgResult.jpg",width-2,height-2,1,output_image.data(),1);
     return 0;
 }
