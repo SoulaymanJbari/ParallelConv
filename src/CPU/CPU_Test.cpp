@@ -27,6 +27,6 @@ int CPU_Test::CPU_TestConv(char* img_path, string mask_name, string convFunc){
     chrono::duration<double> elapsed = end - start;
     cout << "Temps écoulé : "<< elapsed.count() << " secondes"<<endl; 
     vector<unsigned char> output_image = Adapt::matrix_to_contiguous(res_img);
-    stbi_write_jpg("./img/imgResult.jpg",width-2,height-2,1,output_image.data(),1);
+    stbi_write_jpg("./img/imgResult.jpg",width-2,height-2,1,output_image.data(),100);
     return 0;
 }

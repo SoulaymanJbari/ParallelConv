@@ -46,7 +46,7 @@ int GPU_Wrapper1(char* img_path, string mask_name){
     float milliseconds = 0;
     cudaEventElapsedTime(&milliseconds, start, stop);
     printf("Temps écoulé : %f ms\n", milliseconds);
-    stbi_write_jpg("./img/imgResult.jpg",(width-2),(height-2),1,res,1);
+    stbi_write_jpg("./img/imgResult.jpg",(width-2),(height-2),1,res,100);
     free(res);
     return 0;
 }
@@ -86,7 +86,7 @@ int GPU_Wrapper2(char* img_path, string mask_name){
     float milliseconds = 0;
     cudaEventElapsedTime(&milliseconds, start, stop);
     printf("Temps écoulé : %f ms\n", milliseconds);
-    stbi_write_jpg("./img/imgResult.jpg",(width-2),(height-2),1,res,1);
+    stbi_write_jpg("./img/imgResult.jpg",(width-2),(height-2),1,res,100);
     free(res);
     return 0;
 }
@@ -126,7 +126,7 @@ int GPU_Wrapper3(char* img_path, string mask_name){
     float milliseconds = 0;
     cudaEventElapsedTime(&milliseconds, start, stop);
     printf("Temps écoulé : %f ms\n", milliseconds);
-    stbi_write_jpg("./img/imgResult.jpg",(width-2),(height-2),1,res,1);
+    stbi_write_jpg("./img/imgResult.jpg",(width-2),(height-2),1,res,100);
     free(res);
     return 0;
 }
@@ -167,7 +167,7 @@ int GPU_Wrapper4(char* img_path, string mask_name){
     float milliseconds = 0;
     cudaEventElapsedTime(&milliseconds, start, stop);
     printf("Temps écoulé : %f ms\n", milliseconds);
-    stbi_write_jpg("./img/imgResult.jpg",(width-2),(height-2),1,res,1);
+    stbi_write_jpg("./img/imgResult.jpg",(width-2),(height-2),1,res,100);
     cudaFreeHost(res);
     return 0;
 }

@@ -3,7 +3,7 @@
 
 class Verif{
 public:
-    static int verif_cond(int argc, char argv1[],char argv2[],char argv3[]);
+    static int verif_cond(int argc, char argv1[],char argv2[]);
 };
 
 

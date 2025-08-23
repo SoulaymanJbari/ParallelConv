@@ -4,7 +4,7 @@
 #include <iostream>
 using namespace std;
 
-int Verif::verif_cond(int argc, char argv1[],char argv2[],char argv3[]){
+int Verif::verif_cond(int argc, char argv1[],char argv2[]){
     if (argc != 4){
         cerr <<"Nombre de paramètre inexact" << endl;
         return -1;
