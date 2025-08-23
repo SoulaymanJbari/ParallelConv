@@ -1,10 +1,10 @@
-#ifndef CONV_H
-#define CONV_H
+#ifndef CONV_CPU_H
+#define CONV_CPU_H
 #include <unordered_map>
 #include <string>
 #include <vector>
 
-class Conv{
+class Conv_CPU{
 private:
     static std::vector<std::pair<int,int>> convDirection;
 public:
