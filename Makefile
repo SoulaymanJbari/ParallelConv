@@ -5,10 +5,10 @@ CXXFLAGS = -Iinc -fopenmp -mavx
 NVCCFLAGS = -Iinc
 LDFLAGS = -fopenmp -L/usr/local/cuda/lib64 -lcudart
 
-SRC_CPP = src/main.cpp \
-      	src/Masks.cpp \
-		src/img_impl.cpp \
-		src/Verif.cpp \
+SRC_CPP = src/common/main.cpp \
+      	src/common/Masks.cpp \
+		src/common/img_impl.cpp \
+		src/common/Verif.cpp \
 		src/CPU/Adapt.cpp \
 	  	src/CPU/Conv_CPU.cpp \
 		src/CPU/CPU_Test.cpp
