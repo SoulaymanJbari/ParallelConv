@@ -31,6 +31,7 @@ int GPU_Wrapper1(char* img_path, string mask_name){
     cudaMalloc((void**) &d_mask, 9 * sizeof(float));
     cudaMalloc((void**) &d_res, (height-2) * (width-2) * sizeof(unsigned char));
     cudaMemcpy(d_img, img, height * width * sizeof(unsigned char), cudaMemcpyHostToDevice);
+    stbi_image_free(img);
     cudaMemcpy(d_mask, mask.data(), 9 * sizeof(float), cudaMemcpyHostToDevice);
     dim3 threadsPerBlock(16,16);
     dim3 numBlocks( (width + threadsPerBlock.x -1) / threadsPerBlock.x,
@@ -45,9 +46,9 @@ int GPU_Wrapper1(char* img_path, string mask_name){
     cudaEventSynchronize(stop);
     float milliseconds = 0;
     cudaEventElapsedTime(&milliseconds, start, stop);
+    cout << "Temps écoulé : " << milliseconds << " ms" << endl;
     cudaEventDestroy(start);
     cudaEventDestroy(stop);
-    printf("Temps écoulé : %f ms\n", milliseconds);
     stbi_write_jpg("./img/imgResult.jpg",(width-2),(height-2),1,res,100);
     free(res);
     return 0;
@@ -74,6 +75,7 @@ int GPU_Wrapper2(char* img_path, string mask_name){
     cudaMalloc((void**) &d_img, height * width * sizeof(unsigned char));
     cudaMalloc((void**) &d_res, (height-2) * (width-2) * sizeof(unsigned char));
     cudaMemcpy(d_img, img, height * width * sizeof(unsigned char), cudaMemcpyHostToDevice);
+    stbi_image_free(img);
     cudaMemcpyToSymbol(d_mask, mask.data(), 9 * sizeof(float));
     dim3 threadsPerBlock(16,16);
     dim3 numBlocks( (width + threadsPerBlock.x -1) / threadsPerBlock.x,
@@ -87,9 +89,9 @@ int GPU_Wrapper2(char* img_path, string mask_name){
     cudaEventSynchronize(stop);
     float milliseconds = 0;
     cudaEventElapsedTime(&milliseconds, start, stop);
+    cout << "Temps écoulé : " << milliseconds << " ms" << endl;
     cudaEventDestroy(start);
     cudaEventDestroy(stop);
-    printf("Temps écoulé : %f ms\n", milliseconds);
     stbi_write_jpg("./img/imgResult.jpg",(width-2),(height-2),1,res,100);
     free(res);
     return 0;
@@ -116,6 +118,7 @@ int GPU_Wrapper3(char* img_path, string mask_name){
     cudaMalloc((void**) &d_img, height * width * sizeof(unsigned char));
     cudaMalloc((void**) &d_res, (height-2) * (width-2) * sizeof(unsigned char));
     cudaMemcpy(d_img, img, height * width * sizeof(unsigned char), cudaMemcpyHostToDevice);
+    stbi_image_free(img);
     cudaMemcpyToSymbol(d_mask, mask.data(), 9 * sizeof(float));
     dim3 threadsPerBlock(BLOCK_SIZE,BLOCK_SIZE);
     dim3 numBlocks( (width + TILE_SIZE -1) / TILE_SIZE,
@@ -129,9 +132,9 @@ int GPU_Wrapper3(char* img_path, string mask_name){
     cudaEventSynchronize(stop);
     float milliseconds = 0;
     cudaEventElapsedTime(&milliseconds, start, stop);
+    cout << "Temps écoulé : " << milliseconds << " ms" << endl;
     cudaEventDestroy(start);
     cudaEventDestroy(stop);
-    printf("Temps écoulé : %f ms\n", milliseconds);
     stbi_write_jpg("./img/imgResult.jpg",(width-2),(height-2),1,res,100);
     free(res);
     return 0;
@@ -159,6 +162,7 @@ int GPU_Wrapper4(char* img_path, string mask_name){
     cudaMalloc((void**) &d_img, height * width * sizeof(unsigned char));
     cudaMalloc((void**) &d_res, (height-2) * (width-2) * sizeof(unsigned char));
     cudaMemcpy(d_img, img, height * width * sizeof(unsigned char), cudaMemcpyHostToDevice);
+    stbi_image_free(img);
     cudaMemcpyToSymbol(d_mask, mask.data(), 9 * sizeof(float));
     dim3 threadsPerBlock(16,16);
     dim3 numBlocks( (width + threadsPerBlock.x -1) / threadsPerBlock.x,
@@ -172,9 +176,9 @@ int GPU_Wrapper4(char* img_path, string mask_name){
     cudaEventSynchronize(stop);
     float milliseconds = 0;
     cudaEventElapsedTime(&milliseconds, start, stop);
+    cout << "Temps écoulé : " << milliseconds << " ms" << endl;
     cudaEventDestroy(start);
     cudaEventDestroy(stop);
-    printf("Temps écoulé : %f ms\n", milliseconds);
     stbi_write_jpg("./img/imgResult.jpg",(width-2),(height-2),1,res,100);
     cudaFreeHost(res);
     return 0;

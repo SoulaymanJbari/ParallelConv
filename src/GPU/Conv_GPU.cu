@@ -15,7 +15,7 @@ __global__ void convCuda1(unsigned char* img, float* mask, unsigned char* res, i
         float subRes = 0.0f;
         int dx[9] = {-1, -1, -1,  0, 0, 0,  1, 1, 1};
         int dy[9] = {-1,  0,  1, -1, 0, 1, -1, 0, 1};
-        #pragma unroll 4
+        #pragma unroll 9
         for (int k=0;k<9;k++){
             subRes+=img[(i+dx[k]) * width + (j+dy[k])]*mask[k];
         }
@@ -31,7 +31,7 @@ __global__ void convCuda2(unsigned char* img, unsigned char* res, int height, in
         float subRes = 0.0f;
         int dx[9] = {-1, -1, -1,  0, 0, 0,  1, 1, 1};
         int dy[9] = {-1,  0,  1, -1, 0, 1, -1, 0, 1};
-        #pragma unroll 4
+        #pragma unroll 9
         for (int k=0;k<9;k++){
             subRes+=img[(i+dx[k]) * width + (j+dy[k])]*d_mask[k];
         }
@@ -60,7 +60,7 @@ __global__ void convCuda3(unsigned char* img, unsigned char* res, int height, in
         float subRes = 0.0f;
         int dx[9] = {-1, -1, -1,  0, 0, 0,  1, 1, 1};
         int dy[9] = {-1,  0,  1, -1, 0, 1, -1, 0, 1};
-        #pragma unroll 4
+        #pragma unroll 9
         for (int k=0;k<9;k++){
             subRes+=tile[ty+dx[k]][(tx+dy[k])]*d_mask[k];
         }

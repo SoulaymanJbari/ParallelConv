@@ -6,6 +6,7 @@
 #include "GPU_Test.cuh"
 #include <iostream>
 #include <string>
+#include <stdio.h>
 using namespace std;
 
 int main(int argc, char* argv[]){
@@ -13,27 +14,23 @@ int main(int argc, char* argv[]){
         return -1;
     }
     if (string(argv[3]) == "all"){
-        for (const auto& convCPU : Conv_CPU::convList){
-            cout << convCPU.first << " | ";
-            int ret = CPU_Test::CPU_TestConv(argv[1],argv[2],convCPU.first);
-            if (ret == -1){
-                cerr<< "Erreur chargement de l'image : " << argv[1] << endl;
-            } 
-        }
         for (const auto& convGPU : test_List){
             cout << convGPU.first << " | ";
-            int ret = GPU_TestConv(argv[1],argv[2],convGPU.first);
-            if (ret == -1){
-                cerr<< "Erreur chargement de l'image : " << argv[1] << endl;
-            } 
+            float ret = GPU_TestConv(argv[1],argv[2],convGPU.first);
+            if (ret == -1) return -1;
+        }
+        for (const auto& convCPU : Conv_CPU::convList){
+            cout << convCPU.first << " | ";
+            double ret = CPU_Test::CPU_TestConv(argv[1],argv[2],convCPU.first);
+            if (ret == -1) return -1;
         }
         return 0;
     } else if (Conv_CPU::convList.count(argv[3])){
-        int ret = CPU_Test::CPU_TestConv(argv[1],argv[2],argv[3]);
-        return ret;
+        double ret = CPU_Test::CPU_TestConv(argv[1],argv[2],argv[3]);
+        return 0;
     } else if (test_List.count(argv[3])){
-        int ret = GPU_TestConv(argv[1],argv[2],argv[3]);
-        return ret;
+        float ret = GPU_TestConv(argv[1],argv[2],argv[3]);
+        return 0;
     } else {
         cerr << "Fonction de convolution inexistante" << endl;
         return -1;
