@@ -18,11 +18,11 @@ int GPU_Wrapper1(char* img_path, string mask_name){
         cerr<< "Erreur chargement de l'image : " << filename << endl;
         return -1;
     }
-    unsigned char* res = (unsigned char *)malloc((height-2) * (width-2) * sizeof(unsigned char));
-    vector<float> mask = Masks::masks_Cuda[mask_name];
     cudaEvent_t start, stop;
     cudaEventCreate(&start);
     cudaEventCreate(&stop);
+    unsigned char* res = (unsigned char *)malloc((height-2) * (width-2) * sizeof(unsigned char));
+    vector<float> mask = Masks::masks_Cuda[mask_name];
     cudaEventRecord(start);
     unsigned char* d_img;
     float* d_mask;
@@ -45,6 +45,8 @@ int GPU_Wrapper1(char* img_path, string mask_name){
     cudaEventSynchronize(stop);
     float milliseconds = 0;
     cudaEventElapsedTime(&milliseconds, start, stop);
+    cudaEventDestroy(start);
+    cudaEventDestroy(stop);
     printf("Temps écoulé : %f ms\n", milliseconds);
     stbi_write_jpg("./img/imgResult.jpg",(width-2),(height-2),1,res,100);
     free(res);
@@ -61,11 +63,11 @@ int GPU_Wrapper2(char* img_path, string mask_name){
         cerr<< "Erreur chargement de l'image : " << filename << endl;
         return -1;
     }
-    unsigned char* res = (unsigned char *)malloc((height-2) * (width-2) * sizeof(unsigned char));
-    vector<float> mask = Masks::masks_Cuda[mask_name];
     cudaEvent_t start, stop;
     cudaEventCreate(&start);
     cudaEventCreate(&stop);
+    unsigned char* res = (unsigned char *)malloc((height-2) * (width-2) * sizeof(unsigned char));
+    vector<float> mask = Masks::masks_Cuda[mask_name];
     cudaEventRecord(start);
     unsigned char* d_img;
     unsigned char* d_res;
@@ -85,6 +87,8 @@ int GPU_Wrapper2(char* img_path, string mask_name){
     cudaEventSynchronize(stop);
     float milliseconds = 0;
     cudaEventElapsedTime(&milliseconds, start, stop);
+    cudaEventDestroy(start);
+    cudaEventDestroy(stop);
     printf("Temps écoulé : %f ms\n", milliseconds);
     stbi_write_jpg("./img/imgResult.jpg",(width-2),(height-2),1,res,100);
     free(res);
@@ -101,11 +105,11 @@ int GPU_Wrapper3(char* img_path, string mask_name){
         cerr<< "Erreur chargement de l'image : " << filename << endl;
         return -1;
     }
-    unsigned char* res = (unsigned char *)malloc((height-2) * (width-2) * sizeof(unsigned char));
-    vector<float> mask = Masks::masks_Cuda[mask_name];
     cudaEvent_t start, stop;
     cudaEventCreate(&start);
     cudaEventCreate(&stop);
+    unsigned char* res = (unsigned char *)malloc((height-2) * (width-2) * sizeof(unsigned char));
+    vector<float> mask = Masks::masks_Cuda[mask_name];
     cudaEventRecord(start);
     unsigned char* d_img;
     unsigned char* d_res;
@@ -125,6 +129,8 @@ int GPU_Wrapper3(char* img_path, string mask_name){
     cudaEventSynchronize(stop);
     float milliseconds = 0;
     cudaEventElapsedTime(&milliseconds, start, stop);
+    cudaEventDestroy(start);
+    cudaEventDestroy(stop);
     printf("Temps écoulé : %f ms\n", milliseconds);
     stbi_write_jpg("./img/imgResult.jpg",(width-2),(height-2),1,res,100);
     free(res);
@@ -141,12 +147,12 @@ int GPU_Wrapper4(char* img_path, string mask_name){
         cerr<< "Erreur chargement de l'image : " << filename << endl;
         return -1;
     }
-    unsigned char* res;
-    cudaMallocHost((void**) &res,(height-2) * (width-2) * sizeof(unsigned char));
-    vector<float> mask = Masks::masks_Cuda[mask_name];
     cudaEvent_t start, stop;
     cudaEventCreate(&start);
     cudaEventCreate(&stop);
+    unsigned char* res;
+    cudaMallocHost((void**) &res,(height-2) * (width-2) * sizeof(unsigned char));
+    vector<float> mask = Masks::masks_Cuda[mask_name];
     cudaEventRecord(start);
     unsigned char* d_img;
     unsigned char* d_res;
@@ -166,6 +172,8 @@ int GPU_Wrapper4(char* img_path, string mask_name){
     cudaEventSynchronize(stop);
     float milliseconds = 0;
     cudaEventElapsedTime(&milliseconds, start, stop);
+    cudaEventDestroy(start);
+    cudaEventDestroy(stop);
     printf("Temps écoulé : %f ms\n", milliseconds);
     stbi_write_jpg("./img/imgResult.jpg",(width-2),(height-2),1,res,100);
     cudaFreeHost(res);

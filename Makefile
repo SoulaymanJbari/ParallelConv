@@ -1,5 +1,5 @@
 CXX = g++
-NVCC = nvcc -O0
+NVCC = nvcc
 
 CXXFLAGS = -Iinc -fopenmp -mavx
 NVCCFLAGS = -Iinc
