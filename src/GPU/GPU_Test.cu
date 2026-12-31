@@ -8,7 +8,7 @@
 #include <cuda_runtime.h>
 using namespace std;
 
-int GPU_Wrapper1(char* img_path, string mask_name){
+int GPU_Wrapper1(char* img_path, string mask_name, std::vector<unsigned char>& out){
     const char* filename = img_path;
     int width,height,channels;
 
@@ -49,12 +49,13 @@ int GPU_Wrapper1(char* img_path, string mask_name){
     cout << "Temps écoulé : " << milliseconds << " ms" << endl;
     cudaEventDestroy(start);
     cudaEventDestroy(stop);
+    out.assign(res, res + (height-2) * (width-2));
     stbi_write_jpg("./img/imgResult.jpg",(width-2),(height-2),1,res,100);
     free(res);
     return 0;
 }
 
-int GPU_Wrapper2(char* img_path, string mask_name){
+int GPU_Wrapper2(char* img_path, string mask_name, std::vector<unsigned char>& out){
     const char* filename = img_path;
     int width,height,channels;
 
@@ -92,12 +93,13 @@ int GPU_Wrapper2(char* img_path, string mask_name){
     cout << "Temps écoulé : " << milliseconds << " ms" << endl;
     cudaEventDestroy(start);
     cudaEventDestroy(stop);
+    out.assign(res, res + (height-2) * (width-2));
     stbi_write_jpg("./img/imgResult.jpg",(width-2),(height-2),1,res,100);
     free(res);
     return 0;
 }
 
-int GPU_Wrapper3(char* img_path, string mask_name){
+int GPU_Wrapper3(char* img_path, string mask_name, std::vector<unsigned char>& out){
     const char* filename = img_path;
     int width,height,channels;
 
@@ -135,12 +137,13 @@ int GPU_Wrapper3(char* img_path, string mask_name){
     cout << "Temps écoulé : " << milliseconds << " ms" << endl;
     cudaEventDestroy(start);
     cudaEventDestroy(stop);
+    out.assign(res, res + (height-2) * (width-2));
     stbi_write_jpg("./img/imgResult.jpg",(width-2),(height-2),1,res,100);
     free(res);
     return 0;
 }
 
-int GPU_Wrapper4(char* img_path, string mask_name){
+int GPU_Wrapper4(char* img_path, string mask_name, std::vector<unsigned char>& out){
     const char* filename = img_path;
     int width,height,channels;
 
@@ -179,14 +182,15 @@ int GPU_Wrapper4(char* img_path, string mask_name){
     cout << "Temps écoulé : " << milliseconds << " ms" << endl;
     cudaEventDestroy(start);
     cudaEventDestroy(stop);
+    out.assign(res, res + (height-2) * (width-2));
     stbi_write_jpg("./img/imgResult.jpg",(width-2),(height-2),1,res,100);
     cudaFreeHost(res);
     return 0;
 }
 
-unordered_map<string, int(*)(char*, string)> test_List = {{"ConvCuda1", GPU_Wrapper1},{"ConvCuda2", GPU_Wrapper2},{"ConvCuda3", GPU_Wrapper3},{"ConvCuda4", GPU_Wrapper4}};
+unordered_map<string, int(*)(char*, string, std::vector<unsigned char>&)> test_List = {{"ConvCuda1", GPU_Wrapper1},{"ConvCuda2", GPU_Wrapper2},{"ConvCuda3", GPU_Wrapper3},{"ConvCuda4", GPU_Wrapper4}};
 
-int GPU_TestConv(char* img_path, string mask_name, string convFunc){
-    int ret = test_List[convFunc](img_path, mask_name);
+int GPU_TestConv(char* img_path, string mask_name, string convFunc, std::vector<unsigned char>& out){
+    int ret = test_List[convFunc](img_path, mask_name, out);
     return ret;
 }

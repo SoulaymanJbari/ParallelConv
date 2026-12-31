@@ -19,3 +19,13 @@ int Verif::verif_cond(int argc, char argv1[],char argv2[]){
     }
     return 0;
 }
+
+int Verif::max_diff(const vector<unsigned char>& ref, const vector<unsigned char>& res){
+    if (ref.size() != res.size()) return 256;
+    int max = 0;
+    for (size_t i=0;i<ref.size();i++){
+        int diff = abs(ref[i] - res[i]);
+        if (diff > max) max = diff;
+    }
+    return max;
+}
