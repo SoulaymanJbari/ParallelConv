@@ -2,6 +2,12 @@
 
 using namespace std;
 
+__constant__ float d_mask[9];
+
+void uploadMask(const float* mask){
+    cudaMemcpyToSymbol(d_mask, mask, 9 * sizeof(float));
+}
+
 __device__ float d_clamp(float x, float min, float max){
     if (x < min) return min;
     if (x > max) return max;
