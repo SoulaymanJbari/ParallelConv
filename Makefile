@@ -1,8 +1,8 @@
 CXX = g++
 NVCC = nvcc
 
-CXXFLAGS = -O0 -Iinc -fopenmp -mavx
-NVCCFLAGS = -O0 -Iinc
+CXXFLAGS = -O3 -Iinc -fopenmp -mavx
+NVCCFLAGS = -O3 -Iinc
 LDFLAGS = -fopenmp -L/usr/local/cuda/lib64 -lcudart
 
 SRC_CPP = src/common/main.cpp \
