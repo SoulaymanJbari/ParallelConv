@@ -8,7 +8,7 @@
 #include <chrono>
 using namespace std;
 
-int CPU_Test::CPU_TestConv(char* img_path, string mask_name, string convFunc, std::vector<unsigned char>& out){
+int CPU_Test::CPU_TestConv(char* img_path, string mask_name, string convFunc, Result& out){
     const char* filename = img_path;
     int width,height,channels;
 
@@ -24,9 +24,11 @@ int CPU_Test::CPU_TestConv(char* img_path, string mask_name, string convFunc, st
     auto start = chrono::high_resolution_clock::now();
     vector<vector<float>> res_img = Conv_CPU::convList[convFunc](base_img,mask);
     auto end = chrono::high_resolution_clock::now();
-    chrono::duration<double, milli> elapsed = end - start;
-    cout << "Temps écoulé : " << elapsed.count() << " ms" << endl;
-    out = Adapt::matrix_to_contiguous(res_img);
-    stbi_write_jpg("./img/imgResult.jpg",width-2,height-2,1,out.data(),100);
+    out.pixels = Adapt::matrix_to_contiguous(res_img);
+    out.width = width-2;
+    out.height = height-2;
+    out.total = chrono::duration<double, milli>(end - start).count();
+    out.kernel = out.total;
+    out.transfer = 0;
     return 0;
 }

@@ -8,18 +8,19 @@
 #include <cuda_runtime.h>
 using namespace std;
 
-static void print_times(cudaEvent_t t[4]){
+static void read_times(cudaEvent_t t[4], Result& out){
     cudaEventSynchronize(t[3]);
-    float in, kernel, out, total;
-    cudaEventElapsedTime(&in, t[0], t[1]);
+    float to_gpu, kernel, to_cpu, total;
+    cudaEventElapsedTime(&to_gpu, t[0], t[1]);
     cudaEventElapsedTime(&kernel, t[1], t[2]);
-    cudaEventElapsedTime(&out, t[2], t[3]);
+    cudaEventElapsedTime(&to_cpu, t[2], t[3]);
     cudaEventElapsedTime(&total, t[0], t[3]);
-    cout << "Kernel : " << kernel << " ms | Transferts : " << in + out
-         << " ms | Total : " << total << " ms" << endl;
+    out.kernel = kernel;
+    out.transfer = to_gpu + to_cpu;
+    out.total = total;
 }
 
-int GPU_Wrapper1(char* img_path, string mask_name, vector<unsigned char>& out){
+int GPU_Wrapper1(char* img_path, string mask_name, Result& out){
     int width,height,channels;
     unsigned char* img = stbi_load(img_path,&width,&height,&channels,1);
     if(!img){
@@ -55,10 +56,11 @@ int GPU_Wrapper1(char* img_path, string mask_name, vector<unsigned char>& out){
     cudaMemcpy(res, d_res, res_size, cudaMemcpyDeviceToHost);
     cudaEventRecord(t[3]);
 
-    print_times(t);
+    read_times(t, out);
 
-    out.assign(res, res + res_size);
-    stbi_write_jpg("./img/imgResult.jpg",(width-2),(height-2),1,res,100);
+    out.pixels.assign(res, res + res_size);
+    out.width = width-2;
+    out.height = height-2;
 
     stbi_image_free(img);
     cudaFree(d_mask);
@@ -69,7 +71,7 @@ int GPU_Wrapper1(char* img_path, string mask_name, vector<unsigned char>& out){
     return 0;
 }
 
-int GPU_Wrapper2(char* img_path, string mask_name, vector<unsigned char>& out){
+int GPU_Wrapper2(char* img_path, string mask_name, Result& out){
     int width,height,channels;
     unsigned char* img = stbi_load(img_path,&width,&height,&channels,1);
     if(!img){
@@ -103,10 +105,11 @@ int GPU_Wrapper2(char* img_path, string mask_name, vector<unsigned char>& out){
     cudaMemcpy(res, d_res, res_size, cudaMemcpyDeviceToHost);
     cudaEventRecord(t[3]);
 
-    print_times(t);
+    read_times(t, out);
 
-    out.assign(res, res + res_size);
-    stbi_write_jpg("./img/imgResult.jpg",(width-2),(height-2),1,res,100);
+    out.pixels.assign(res, res + res_size);
+    out.width = width-2;
+    out.height = height-2;
 
     stbi_image_free(img);
     cudaFree(d_img);
@@ -116,7 +119,7 @@ int GPU_Wrapper2(char* img_path, string mask_name, vector<unsigned char>& out){
     return 0;
 }
 
-int GPU_Wrapper3(char* img_path, string mask_name, vector<unsigned char>& out){
+int GPU_Wrapper3(char* img_path, string mask_name, Result& out){
     int width,height,channels;
     unsigned char* img = stbi_load(img_path,&width,&height,&channels,1);
     if(!img){
@@ -150,10 +153,11 @@ int GPU_Wrapper3(char* img_path, string mask_name, vector<unsigned char>& out){
     cudaMemcpy(res, d_res, res_size, cudaMemcpyDeviceToHost);
     cudaEventRecord(t[3]);
 
-    print_times(t);
+    read_times(t, out);
 
-    out.assign(res, res + res_size);
-    stbi_write_jpg("./img/imgResult.jpg",(width-2),(height-2),1,res,100);
+    out.pixels.assign(res, res + res_size);
+    out.width = width-2;
+    out.height = height-2;
 
     stbi_image_free(img);
     cudaFree(d_img);
@@ -163,7 +167,7 @@ int GPU_Wrapper3(char* img_path, string mask_name, vector<unsigned char>& out){
     return 0;
 }
 
-int GPU_Wrapper4(char* img_path, string mask_name, vector<unsigned char>& out){
+int GPU_Wrapper4(char* img_path, string mask_name, Result& out){
     int width,height,channels;
     unsigned char* img = stbi_load(img_path,&width,&height,&channels,1);
     if(!img){
@@ -199,10 +203,11 @@ int GPU_Wrapper4(char* img_path, string mask_name, vector<unsigned char>& out){
     cudaMemcpy(res, d_res, res_size, cudaMemcpyDeviceToHost);
     cudaEventRecord(t[3]);
 
-    print_times(t);
+    read_times(t, out);
 
-    out.assign(res, res + res_size);
-    stbi_write_jpg("./img/imgResult.jpg",(width-2),(height-2),1,res,100);
+    out.pixels.assign(res, res + res_size);
+    out.width = width-2;
+    out.height = height-2;
     cudaHostUnregister(img);
     stbi_image_free(img);
     cudaFree(d_img);
@@ -212,9 +217,9 @@ int GPU_Wrapper4(char* img_path, string mask_name, vector<unsigned char>& out){
     return 0;
 }
 
-unordered_map<string, int(*)(char*, string, vector<unsigned char>&)> test_List = {{"ConvCuda1", GPU_Wrapper1},{"ConvCuda2", GPU_Wrapper2},{"ConvCuda3", GPU_Wrapper3},{"ConvCuda4", GPU_Wrapper4}};
+unordered_map<string, int(*)(char*, string, Result&)> test_List = {{"ConvCuda1", GPU_Wrapper1},{"ConvCuda2", GPU_Wrapper2},{"ConvCuda3", GPU_Wrapper3},{"ConvCuda4", GPU_Wrapper4}};
 
-int GPU_TestConv(char* img_path, string mask_name, string convFunc, std::vector<unsigned char>& out){
+int GPU_TestConv(char* img_path, string mask_name, string convFunc, Result& out){
     int ret = test_List[convFunc](img_path, mask_name, out);
     return ret;
 }
