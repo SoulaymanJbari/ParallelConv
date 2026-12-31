@@ -12,7 +12,7 @@ vector<pair<int,int>> Conv_CPU::convDirection = {
 };
 
  
-vector<vector<float>> Conv_CPU::convSeq(vector<vector<float>> base_img, vector<vector<float>> mask){
+vector<vector<float>> Conv_CPU::convSeq(const vector<vector<float>>& base_img, vector<vector<float>> mask){
     int res_height = base_img.size() - mask.size() + 1;
     int res_width = base_img[0].size() - mask[0].size() + 1;
     vector<vector<float>> res_img(res_height,vector<float>(res_width));
@@ -29,7 +29,7 @@ vector<vector<float>> Conv_CPU::convSeq(vector<vector<float>> base_img, vector<v
 }
 
 
-vector<vector<float>> Conv_CPU::convOpenMP(vector<vector<float>> base_img, vector<vector<float>> mask){
+vector<vector<float>> Conv_CPU::convOpenMP(const vector<vector<float>>& base_img, vector<vector<float>> mask){
     int res_height = base_img.size() - mask.size() + 1;
     int res_width = base_img[0].size() - mask[0].size() + 1;
     vector<vector<float>> res_img(res_height,vector<float>(res_width));
@@ -46,7 +46,7 @@ vector<vector<float>> Conv_CPU::convOpenMP(vector<vector<float>> base_img, vecto
     return res_img; 
 }
 
-vector<vector<float>> Conv_CPU::convAVX(vector<vector<float>> base_img, vector<vector<float>> mask){
+vector<vector<float>> Conv_CPU::convAVX(const vector<vector<float>>& base_img, vector<vector<float>> mask){
     int res_height = base_img.size() - mask.size() + 1;
     int res_width = base_img[0].size() - mask[0].size() + 1;
     vector<vector<float>> res_img(res_height,vector<float>(res_width));
@@ -67,7 +67,7 @@ vector<vector<float>> Conv_CPU::convAVX(vector<vector<float>> base_img, vector<v
     return res_img; 
 }
 
-vector<vector<float>> Conv_CPU::convOpenMPAVX(vector<vector<float>> base_img, vector<vector<float>> mask){
+vector<vector<float>> Conv_CPU::convOpenMPAVX(const vector<vector<float>>& base_img, vector<vector<float>> mask){
     int res_height = base_img.size() - mask.size() + 1;
     int res_width = base_img[0].size() - mask[0].size() + 1;
     vector<vector<float>> res_img(res_height,vector<float>(res_width));
@@ -89,5 +89,5 @@ vector<vector<float>> Conv_CPU::convOpenMPAVX(vector<vector<float>> base_img, ve
     return res_img; 
 }
 
-unordered_map<string,vector<vector<float>>(*)(vector<vector<float>>,vector<vector<float>>)> Conv_CPU::convList = {{"ConvSeq",Conv_CPU::convSeq},
+unordered_map<string,vector<vector<float>>(*)(const vector<vector<float>>&,vector<vector<float>>)> Conv_CPU::convList = {{"ConvSeq",Conv_CPU::convSeq},
 {"ConvOpenMP",Conv_CPU::convOpenMP},{"ConvAVX",Conv_CPU::convAVX},{"ConvOpenMPAVX",Conv_CPU::convOpenMPAVX}};
