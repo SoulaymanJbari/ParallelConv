@@ -183,6 +183,7 @@ int GPU_Wrapper4(char* img_path, string mask_name, vector<unsigned char>& out){
     unsigned char* d_res;
     cudaMalloc((void**) &d_img, img_size);
     cudaMalloc((void**) &d_res, res_size);
+    cudaHostRegister(img, img_size, cudaHostRegisterDefault);
 
     cudaEventRecord(t[0]);
     cudaMemcpy(d_img, img, img_size, cudaMemcpyHostToDevice);
@@ -202,7 +203,7 @@ int GPU_Wrapper4(char* img_path, string mask_name, vector<unsigned char>& out){
 
     out.assign(res, res + res_size);
     stbi_write_jpg("./img/imgResult.jpg",(width-2),(height-2),1,res,100);
-
+    cudaHostUnregister(img);
     stbi_image_free(img);
     cudaFree(d_img);
     cudaFree(d_res);
