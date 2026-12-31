@@ -50,19 +50,19 @@ __global__ void convCuda3(unsigned char* img, unsigned char* res, int height, in
     __shared__ unsigned char tile[BLOCK_SIZE][BLOCK_SIZE];
     int tx = threadIdx.x;
     int ty = threadIdx.y;
-    
-    int row_o = ty + blockIdx.y * TILE_SIZE;
-    int col_o = tx + blockIdx.x * TILE_SIZE;
 
-    int row_i = ty + row_o -1;
-    int col_i = tx + col_o -1;
+    int row_i = ty + blockIdx.y * TILE_SIZE;
+    int col_i = tx + blockIdx.x * TILE_SIZE;
+
+    int row_o = row_i - 1;
+    int col_o = col_i - 1;
 
     if (row_i >= 0 && row_i < height && col_i>=0 && col_i < width){
         tile[ty][tx] = img[row_i * width + col_i];
     }
     __syncthreads();
 
-    if (tx >=1 &&  tx <= TILE_SIZE && ty>=1 && ty < TILE_SIZE && row_o < height-2 && col_o < width-2){
+    if (tx >=1 &&  tx <= TILE_SIZE && ty>=1 && ty <= TILE_SIZE && row_o < height-2 && col_o < width-2){
         float subRes = 0.0f;
         int dx[9] = {-1, -1, -1,  0, 0, 0,  1, 1, 1};
         int dy[9] = {-1,  0,  1, -1, 0, 1, -1, 0, 1};
