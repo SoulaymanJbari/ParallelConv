@@ -24,7 +24,7 @@ static void run(char* img, const string& mask, const string& version, Result& ou
 }
 
 static void print_result(const string& version, const Result& r){
-    printf("%-14s | Kernel : %8.3f ms | Transferts : %8.3f ms | Total : %8.3f ms\n",
+    printf("%-14s | Compute: %8.3f ms | Transfers: %8.3f ms | Total: %8.3f ms\n",
            version.c_str(), r.kernel, r.transfer, r.total);
 }
 
@@ -41,21 +41,21 @@ static int run_test(char* img, const string& mask){
         run(img, mask, version, out);
         int diff = Verif::max_diff(ref.pixels, out.pixels);
         bool ok = diff <= 1;
-        cout << (ok ? "[OK]    " : "[ECHEC] ") << version << " (écart max : " << diff << ")" << endl;
+        cout << (ok ? "[OK]    " : "[FAIL]  ") << version << " (max diff: " << diff << ")" << endl;
         if (!ok) failed++;
     }
     return failed == 0 ? 0 : 1;
 }
 
 static void print_header(){
-    printf("| %-13s | %11s | %15s | %10s | %5s |\n", "Version", "Calcul (ms)", "Transferts (ms)", "Total (ms)", "Gain");
-    printf("|---------------|------------:|----------------:|-----------:|------:|\n");
+    printf("| %-13s | %12s | %14s | %10s | %7s |\n", "Version", "Compute (ms)", "Transfers (ms)", "Total (ms)", "Speedup");
+    printf("|---------------|-------------:|---------------:|-----------:|--------:|\n");
 }
 
 static void print_row(const string& version, double kernel, double transfer, double total, double gain){
     char t[16] = "-";
     if (transfer > 0) snprintf(t, sizeof(t), "%.2f", transfer);
-    printf("| %-13s | %11.2f | %15s | %10.2f | x%4.1f |\n", version.c_str(), kernel, t, total, gain);
+    printf("| %-13s | %12.2f | %14s | %10.2f | %6.1fx |\n", version.c_str(), kernel, t, total, gain);
 }
 
 static int run_bench(char* img, const string& mask){
@@ -100,7 +100,7 @@ int main(int argc, char* argv[]){
         return 0;
     }
     if (count(versions.begin(), versions.end(), mode) == 0){
-        cerr << "Fonction de convolution inexistante" << endl;
+        cerr << "Unknown mode or version" << endl;
         return -1;
     }
     run(argv[1], argv[2], mode, out);

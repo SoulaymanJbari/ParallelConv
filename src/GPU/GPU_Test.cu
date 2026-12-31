@@ -24,7 +24,7 @@ int GPU_Wrapper1(char* img_path, string mask_name, Result& out){
     int width,height,channels;
     unsigned char* img = stbi_load(img_path,&width,&height,&channels,1);
     if(!img){
-        cerr<< "Erreur chargement de l'image : " << img_path << endl;
+        cerr<< "Failed to load image: " << img_path << endl;
         return -1;
     }
     size_t img_size = height * width * sizeof(unsigned char);
@@ -75,7 +75,7 @@ int GPU_Wrapper2(char* img_path, string mask_name, Result& out){
     int width,height,channels;
     unsigned char* img = stbi_load(img_path,&width,&height,&channels,1);
     if(!img){
-        cerr<< "Erreur chargement de l'image : " << img_path << endl;
+        cerr<< "Failed to load image: " << img_path << endl;
         return -1;
     }
     size_t img_size = height * width * sizeof(unsigned char);
@@ -123,7 +123,7 @@ int GPU_Wrapper3(char* img_path, string mask_name, Result& out){
     int width,height,channels;
     unsigned char* img = stbi_load(img_path,&width,&height,&channels,1);
     if(!img){
-        cerr<< "Erreur chargement de l'image : " << img_path << endl;
+        cerr<< "Failed to load image: " << img_path << endl;
         return -1;
     }
     size_t img_size = height * width * sizeof(unsigned char);
@@ -171,7 +171,7 @@ int GPU_Wrapper4(char* img_path, string mask_name, Result& out){
     int width,height,channels;
     unsigned char* img = stbi_load(img_path,&width,&height,&channels,1);
     if(!img){
-        cerr<< "Erreur chargement de l'image : " << img_path << endl;
+        cerr<< "Failed to load image: " << img_path << endl;
         return -1;
     }
     size_t img_size = height * width * sizeof(unsigned char);

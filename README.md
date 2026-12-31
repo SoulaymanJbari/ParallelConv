@@ -49,10 +49,10 @@ mkdir -p img
 
 ```
 $ ./ParallelConv photo.jpg edge_detect test
-[OK]    ConvSeq (écart max : 0)
-[OK]    ConvOpenMP (écart max : 0)
+[OK]    ConvSeq (max diff: 0)
+[OK]    ConvOpenMP (max diff: 0)
 ...
-[OK]    ConvCuda4 (écart max : 0)
+[OK]    ConvCuda4 (max diff: 0)
 ```
 
 ## Results

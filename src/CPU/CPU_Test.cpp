@@ -15,7 +15,7 @@ int CPU_Test::CPU_TestConv(char* img_path, string mask_name, string convFunc, Re
     unsigned char* img = stbi_load(filename,&width,&height,&channels,1);
 
     if(!img){
-        cerr<< "Erreur chargement de l'image : " << filename << endl;
+        cerr<< "Failed to load image: " << filename << endl;
         return -1;
     }
     vector<vector<float>> mask = Masks::masks[mask_name];

@@ -6,15 +6,15 @@ using namespace std;
 
 int Verif::verif_cond(int argc, char argv1[],char argv2[]){
     if (argc != 4){
-        cerr <<"Nombre de paramètre inexact" << endl;
+        cerr <<"Usage: ./ParallelConv <image> <mask> <mode>" << endl;
         return -1;
     }
     if (!filesystem::exists(argv1)){
-        cerr << "Image introuvable" << endl;
+        cerr << "Image not found" << endl;
         return -1;
     }
     if (!Masks::masks.count(argv2)){
-        cerr << "Mask introuvable" << endl;
+        cerr << "Unknown mask" << endl;
         return -1;
     }
     return 0;

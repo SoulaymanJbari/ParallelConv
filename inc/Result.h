@@ -8,7 +8,7 @@ struct Result {
     int width = 0;
     int height = 0;
     double kernel = 0;    // ms
-    double transfer = 0;  // ms, toujours 0 sur CPU
+    double transfer = 0;  // ms, always 0 on CPU
     double total = 0;     // ms
 };
 
