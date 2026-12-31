@@ -18,7 +18,7 @@ vector<vector<float>> Conv_CPU::convSeq(vector<vector<float>> base_img, vector<v
     vector<vector<float>> res_img(res_height,vector<float>(res_width));
     for (int i=1;i<base_img.size()-1;i++){
         for (int j=1;j<base_img[0].size()-1;j++){
-            int sum=0;
+            float sum=0;
             for (pair<int,int> dir : convDirection){
                 sum+=base_img[i+dir.first][j+dir.second]*mask[1+dir.first][1+dir.second];
             }
@@ -36,7 +36,7 @@ vector<vector<float>> Conv_CPU::convOpenMP(vector<vector<float>> base_img, vecto
     #pragma omp parallel for
     for (int i=1;i<base_img.size()-1;i++){
         for (int j=1;j<base_img[0].size()-1;j++){
-            int sum=0;
+            float sum=0;
             for (pair<int,int> dir : convDirection){
                 sum+=base_img[i+dir.first][j+dir.second]*mask[1+dir.first][1+dir.second];
             }
